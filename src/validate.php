@@ -13,6 +13,7 @@ function validate_email(string $v): bool
 
 function validate_length(string $v, int $min, int $max): bool
 {
-    $len = mb_strlen(trim($v));
+    $trimmed = trim($v);
+    $len = function_exists('mb_strlen') ? mb_strlen($trimmed) : strlen($trimmed);
     return $len >= $min && $len <= $max;
 }
