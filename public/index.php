@@ -1,7 +1,32 @@
 <?php
 declare(strict_types=1);
 
-require_once _DIR_ . '/../src/validate.php';
+if (is_readable(_DIR_ . '/../src/validate.php')) {
+    require_once _DIR_ . '/../src/validate.php';
+}
+
+if (!function_exists('validate_required')) {
+    function validate_required(string $v): bool
+    {
+        return trim($v) !== '';
+    }
+}
+
+if (!function_exists('validate_email')) {
+    function validate_email(string $v): bool
+    {
+        return filter_var(trim($v), FILTER_VALIDATE_EMAIL) !== false;
+    }
+}
+
+if (!function_exists('validate_length')) {
+    function validate_length(string $v, int $min, int $max): bool
+    {
+        $trimmed = trim($v);
+        $len = function_exists('mb_strlen') ? mb_strlen($trimmed) : strlen($trimmed);
+        return $len >= $min && $len <= $max;
+    }
+}
 
 $name = '';
 $email = '';
