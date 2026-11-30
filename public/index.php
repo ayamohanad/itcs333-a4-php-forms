@@ -55,12 +55,12 @@ function esc(string $v): string
     <p>Thank you! Your message has been sent.</p>
   <?php endif; ?>
   <form method="post" action="index.php" novalidate>
-    <label>Name <input type="text" name="name" value="<?= esc($name) ?>"></label>
-    <?php if (isset($errors['name'])): ?><span class="error"><?= esc($errors['name']) ?></span><?php endif; ?><br>
-    <label>Email <input type="email" name="email" value="<?= esc($email) ?>"></label>
-    <?php if (isset($errors['email'])): ?><span class="error"><?= esc($errors['email']) ?></span><?php endif; ?><br>
-    <label>Message <textarea name="message"><?= esc($message) ?></textarea></label>
-    <?php if (isset($errors['message'])): ?><span class="error"><?= esc($errors['message']) ?></span><?php endif; ?><br>
+    <label>Name <input type="text" name="name" value="<?php echo esc($name); ?>"></label>
+    <?php if (isset($errors['name'])): ?><span class="error"><?php echo esc($errors['name']); ?></span><?php endif; ?><br>
+    <label>Email <input type="email" name="email" value="<?php echo esc($email); ?>"></label>
+    <?php if (isset($errors['email'])): ?><span class="error"><?php echo esc($errors['email']); ?></span><?php endif; ?><br>
+    <label>Message <textarea name="message"><?php echo esc($message); ?></textarea></label>
+    <?php if (isset($errors['message'])): ?><span class="error"><?php echo esc($errors['message']); ?></span><?php endif; ?><br>
     <button type="submit">Send</button>
   </form>
 </body>
